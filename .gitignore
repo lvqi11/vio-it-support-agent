@@ -1,0 +1,103 @@
+# Python/runtime caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+!.env.enterprise.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+*.secret
+*.credentials
+*.apikey
+*.api_key
+*_token.txt
+*_token.json
+*_secret.txt
+*_secret.json
+*_credentials.txt
+*_credentials.json
+*apikey.txt
+*apikey.json
+*api_key.txt
+*api_key.json
+*password.txt
+*password.json
+secrets/
+credentials/
+
+# Local databases and queues
+data/
+data/*.sqlite3
+data/*.sqlite
+data/*.db
+*.sqlite3
+*.sqlite
+*.db
+
+# Logs
+logs/
+*.log
+*.jsonl
+
+# Temporary/generated working files
+tmp/
+temp/
+.firecrawl/
+tmp_*.py
+
+# Output backups, generated exports, and runtime artifacts
+outputs/
+outputs/*backup*
+outputs/**/*backup*
+outputs/*.bak
+outputs/**/*.bak
+outputs/*.zip
+outputs/**/*.zip
+outputs/*.7z
+outputs/**/*.7z
+
+# BookStack local runtime data
+ops/bookstack/.env
+ops/bookstack/data/
+
+# Vendored/runtime Dify checkout and vector storage
+ops/dify/source/
+
+# Business/internal knowledge packs - keep public repos sample-only
+knowledge_base/systems/
+
+# Local assistant/workspace state
+.agents/
+.codex/
+
+# Internal handoff and operating notes
+AGENTS.md
+DEV_CONTEXT.md
+TODO.md
+WORKLOG.md
+PROJECT_CONTEXT_MEMORY.md
+PROJECT_HANDOFF_CONTEXT.md
+
+# Editor and OS noise
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

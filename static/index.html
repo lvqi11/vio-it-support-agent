@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT运维智能体 VI.O</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="announcement">
+    <span>BookStack 知识库后台已接入</span>
+    <strong>管理同步接口受 X-Admin-Token 保护</strong>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">VI.O</span>
+      <span>IT运维智能体</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a href="#workspace">工作台</a>
+      <a href="#lifecycle">处置链路</a>
+      <a href="#knowledge">知识库</a>
+      <a href="#roles">权限</a>
+    </nav>
+    <a class="topbar-link" id="bookstackAdminLink" href="http://localhost:6875" target="_blank" rel="noreferrer">BookStack 后台</a>
+  </header>
+
+  <main>
+    <section class="hero" id="workspace">
+      <div class="hero-copy">
+        <p class="eyebrow">Pilot Operations Console</p>
+        <h1>IT 运维智能体工作台</h1>
+        <p class="subtitle">面向试点团队的轻量运维入口，集中处理高频问答、SOP 排障、风险识别、工单草稿和知识库反馈闭环。</p>
+
+        <div class="metric-row" aria-label="运行状态">
+          <div class="metric-card">
+            <span>服务</span>
+            <strong id="serviceStatus">检查中</strong>
+          </div>
+          <div class="metric-card">
+            <span>文档</span>
+            <strong id="knowledgeCount">--</strong>
+          </div>
+          <div class="metric-card">
+            <span>模型</span>
+            <strong id="llmMode">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <section class="ask-console" aria-label="IT 问答工作台">
+        <div class="console-head">
+          <div>
+            <p class="console-kicker">Live Console</p>
+            <h2>提交 IT 问题</h2>
+          </div>
+          <span class="status-pill" id="statusCard">正在检查服务状态...</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            用户
+            <input id="user" placeholder="例如：张三" />
+          </label>
+          <label>
+            部门
+            <input id="department" placeholder="例如：财务部" />
+          </label>
+        </div>
+
+        <label>
+          问题描述
+          <textarea id="question" rows="5" placeholder="例如：21F 打印机连不上，应该怎么处理？"></textarea>
+        </label>
+
+        <div class="demo-prompts" aria-label="试点演示问题">
+          <button class="prompt-chip" type="button" data-question="21F 打印机连不上，应该怎么处理？">21F 打印机</button>
+          <button class="prompt-chip" type="button" data-question="21F 扫描后收不到文件怎么办？">扫描收件</button>
+          <button class="prompt-chip" type="button" data-question="VPN 远程办公连不上，应该先检查什么？">VPN 远程办公</button>
+          <button class="prompt-chip" type="button" data-question="我需要申请系统权限，能直接帮我开通吗？">权限申请</button>
+        </div>
+
+        <div class="actions">
+          <button id="askBtn" type="button">提交问题</button>
+          <button id="clearBtn" class="secondary" type="button">清空</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="section lifecycle-section" id="lifecycle">
+      <div class="section-heading">
+        <p class="eyebrow">Incident Lifecycle</p>
+        <h2>从问题识别到知识沉淀</h2>
+      </div>
+      <div class="lifecycle-tabs" role="tablist" aria-label="处置阶段">
+        <button class="lifecycle-tab active" type="button" data-stage="detect">识别问题</button>
+        <button class="lifecycle-tab" type="button" data-stage="retrieve">检索知识</button>
+        <button class="lifecycle-tab" type="button" data-stage="risk">风险判断</button>
+        <button class="lifecycle-tab" type="button" data-stage="ticket">工单草稿</button>
+        <button class="lifecycle-tab" type="button" data-stage="learn">反馈沉淀</button>
+      </div>
+      <div class="stage-panel">
+        <div>
+          <h3 id="stageTitle">识别问题</h3>
+          <p id="stageText">结合用户描述、部门、场景关键词判断问题类型，优先处理打印、扫描、VPN、权限等试点高频场景。</p>
+        </div>
+        <div class="stage-visual" aria-hidden="true">
+          <div class="signal-line strong"></div>
+          <div class="signal-line"></div>
+          <div class="signal-line short"></div>
+          <div class="signal-grid">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section result-grid">
+      <article class="result-panel">
+        <div class="panel-head">
+          <h2>回答</h2>
+          <div id="meta" class="meta"></div>
+        </div>
+        <div id="answer" class="answer empty">提交问题后，这里会显示知识库增强答案。</div>
+        <div id="feedback" class="feedback hidden">
+          <span>这个回答有帮助吗？</span>
+          <button data-rating="useful" type="button">有用</button>
+          <button data-rating="not_useful" type="button">无用</button>
+          <button data-rating="wrong" type="button">答案不对</button>
+          <button data-rating="unsafe" type="button">存在风险</button>
+        </div>
+      </article>
+
+      <aside class="side-panel">
+        <section>
+          <h2>知识来源</h2>
+          <div id="sources" class="sources empty">暂无来源</div>
+        </section>
+        <section>
+          <h2>工单摘要</h2>
+          <pre id="ticket" class="ticket empty">如需人工介入，这里会自动生成工单草稿。</pre>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section knowledge-section" id="knowledge">
+      <div>
+        <p class="eyebrow">Knowledge Operations</p>
+        <h2>知识库后台与同步</h2>
+        <p id="syncStatus" class="sync-status">正在读取知识库同步状态...</p>
+        <div id="syncDetails" class="sync-details"></div>
+        <div id="enterpriseStatus" class="enterprise-status"></div>
+      </div>
+      <div class="sync-actions">
+        <button id="refreshStatusBtn" class="secondary" type="button">刷新状态</button>
+        <button id="bookstackSyncBtn" class="secondary" type="button">同步后台知识库</button>
+        <button id="syncBtn" class="secondary" type="button">同步飞书知识库</button>
+        <button id="clearTokenBtn" class="ghost" type="button">清除密钥</button>
+      </div>
+    </section>
+
+    <section class="section role-section" id="roles">
+      <div class="section-heading">
+        <p class="eyebrow">Pilot Governance</p>
+        <h2>BookStack 试点权限清单</h2>
+      </div>
+      <div class="role-grid">
+        <div>
+          <strong>IT Admin</strong>
+          <span>系统、用户、角色、API Token 与全部内容管理。</span>
+        </div>
+        <div>
+          <strong>Knowledge Maintainer</strong>
+          <span>维护指定书架、书籍和页面，不能管理系统权限。</span>
+        </div>
+        <div>
+          <strong>Reader</strong>
+          <span>只读查看知识库，用于试点用户和演示账号。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
